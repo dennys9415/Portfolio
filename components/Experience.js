@@ -7,14 +7,21 @@ const commits = [
     role: "Founder & Lead Engineer",
     org: "Singularity Box",
     period: "present",
-    desc: "Design, deploy and operate full tech stacks for startups and companies: cloud, DevOps, networking, security and AI.",
+    desc: "Design, deploy and operate full tech stacks for startups and companies — cloud, DevOps, networking, security and AI — and build our own products: Sinapsis, GraphNova, Signalix and Orbit.",
   },
   {
     hash: "e4f5a6b",
     role: "DevOps Engineer — Contractor",
     org: "Lcube Studios",
-    period: "recent",
-    desc: "DevOps services, application development and infrastructure for multiple clients, including Giving Gap and Kaplan.",
+    period: "present",
+    desc: "DevOps, infrastructure and monthly maintenance for multiple client platforms on AWS, Azure and Linode, including Giving Gap and Kaplan.",
+  },
+  {
+    hash: "f6a7b8c",
+    role: "Infrastructure Engineer",
+    org: "Slingshot",
+    period: "present",
+    desc: "VoIP telephony on Asterisk and a large-scale web scraping engine for a business phone provider serving the US and Canada.",
   },
   {
     hash: "c7d8e9f",
@@ -29,13 +36,6 @@ const commits = [
     org: "Skytechnosa (Ecuador)",
     period: "earlier",
     desc: "Networking infrastructure, cybersecurity and monitoring for national banks and companies — SD-WAN and Wi-Fi solutions.",
-  },
-  {
-    hash: "f6a7b8c",
-    role: "Infrastructure Engineer",
-    org: "Slingshot",
-    period: "earlier",
-    desc: "Application development and infrastructure for a VoIP business phone provider serving the US and Canada.",
   },
 ];
 

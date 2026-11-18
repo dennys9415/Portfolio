@@ -25,6 +25,13 @@ export default function About() {
             application and AI layer.
           </p>
           <p>
+            Lately most of my work is in <span className="text-white">AI</span>:
+            agents that do real work with a person approving it, knowledge graphs
+            and retrieval (GraphRAG), and Claude or local models running on the
+            client&apos;s own servers. I also build the apps around them — web,
+            iOS and macOS.
+          </p>
+          <p>
             I&apos;m also the founder of{" "}
             <a
               href="https://thesingularitybox.com"
@@ -34,8 +41,8 @@ export default function About() {
             >
               Singularity Box
             </a>
-            , where I bring all of this together to build the best projects for
-            startups and companies.
+            , where I bring all of this together for startups and companies —
+            and build our own products: Sinapsis, GraphNova, Signalix and Orbit.
           </p>
         </div>
       </div>

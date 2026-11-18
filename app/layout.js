@@ -8,9 +8,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Dennys Cedeño — DevOps & Network Engineer",
+  title: "Dennys Cedeño — DevOps, Network & AI Engineer",
   description:
-    "Dennys Cedeño — DevOps & Network Engineer. Networking, cloud, infrastructure, security and AI. Certified in Cisco, Fortinet, AWS and Azure.",
+    "Dennys Cedeño — DevOps, Network & AI Engineer. Networking, cloud, security, software and AI agents. Founder of Singularity Box. Certified in Cisco, Fortinet, AWS and Azure.",
 };
 
 export default function RootLayout({ children }) {

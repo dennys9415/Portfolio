@@ -1,12 +1,18 @@
 import SectionHeader from "@/components/SectionHeader";
-import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
+import { Mail, Globe, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
 
 const channels = [
   {
     icon: Mail,
     label: "email",
-    value: "dennys9415@gmail.com",
-    href: "mailto:dennys9415@gmail.com",
+    value: "dennys@thesingularitybox.com",
+    href: "mailto:dennys@thesingularitybox.com",
+  },
+  {
+    icon: Globe,
+    label: "company",
+    value: "thesingularitybox.com",
+    href: "https://thesingularitybox.com",
   },
   {
     icon: Github,

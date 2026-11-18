@@ -50,14 +50,14 @@ export default function Hero() {
                 Dennys Cedeño
               </p>
               <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight text-white text-glow sm:text-6xl">
-                DevOps &amp; Network
+                DevOps, Network
                 <br />
-                Engineer<span className="text-green glow-soft">.</span>
+                &amp; AI Engineer<span className="text-green glow-soft">.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-                I design, deploy and operate the infrastructure behind modern
-                products — networking, cloud, security and AI. Certified,
-                hands-on, end to end.
+                I design, build and operate modern products and the
+                infrastructure behind them — networking, cloud, security,
+                software and AI agents. Certified, hands-on, end to end.
               </p>
 
               <p className="mt-6 text-zinc-400">
