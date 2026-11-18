@@ -1,9 +1,8 @@
 import SectionHeader from "@/components/SectionHeader";
 import { ArrowUpRight } from "lucide-react";
 
-// Our own products first (each links to its page on thesingularitybox.com),
-// then client work.
-const projects = [
+// Our own products (each links to its page on thesingularitybox.com).
+const products = [
   {
     title: "Sinapsis",
     role: "Product · Singularity Box",
@@ -32,6 +31,10 @@ const projects = [
     stack: ["Swift", "SwiftUI", "Self-hosted AI"],
     href: "https://thesingularitybox.com/projects/orbit",
   },
+];
+
+// Contractor and consulting work for clients.
+const clientWork = [
   {
     title: "Giving Gap",
     role: "Contractor · Lcube Studios",
@@ -70,45 +73,74 @@ const projects = [
   },
 ];
 
+function ProjectCard({ p }) {
+  const Card = p.href ? "a" : "div";
+  const linkProps = p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {};
+  return (
+    <Card
+      {...linkProps}
+      className="win group flex flex-col p-5 transition hover:-translate-y-1 hover:border-green/40"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-green/60">drwx</span>
+            <span className="font-semibold text-white group-hover:text-green">
+              {p.title}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-zinc-500">{p.role}</p>
+        </div>
+        {p.href ? (
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition group-hover:text-green" />
+        ) : null}
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{p.desc}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {p.stack.map((s) => (
+          <span key={s} className="tag">
+            {s}
+          </span>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function Group({ dir, note, items }) {
+  return (
+    <div>
+      <p className="mb-3 text-sm">
+        <span className="text-green">{dir}</span>
+        <span className="text-zinc-600">&nbsp;# {note}</span>
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {items.map((p) => (
+          <ProjectCard key={p.title} p={p} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
-    <section id="projects" className="scroll-mt-20 py-16">
-      <SectionHeader cmd="ls ~/projects" comment={`${projects.length} entries`} />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((p) => {
-          const Card = p.href ? "a" : "div";
-          const linkProps = p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {};
-          return (
-          <Card
-            key={p.title}
-            {...linkProps}
-            className="win group flex flex-col p-5 transition hover:-translate-y-1 hover:border-green/40"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="text-green/60">drwx</span>
-                  <span className="font-semibold text-white group-hover:text-green">
-                    {p.title}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-zinc-500">{p.role}</p>
-              </div>
-              {p.href ? (
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition group-hover:text-green" />
-              ) : null}
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{p.desc}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <span key={s} className="tag">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </Card>
-          );
-        })}
+    <section id="projects" className="scroll-mt-20 py-8">
+      <SectionHeader
+        cmd="ls ~/projects"
+        comment={`${products.length + clientWork.length} entries`}
+      />
+      <div className="space-y-8">
+        <Group
+          dir="products/"
+          note="built and run by Singularity Box"
+          items={products}
+        />
+        <Group
+          dir="client-work/"
+          note="contractor & consulting"
+          items={clientWork}
+        />
       </div>
     </section>
   );

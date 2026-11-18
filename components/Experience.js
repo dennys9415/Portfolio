@@ -41,7 +41,7 @@ const commits = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20 py-16">
+    <section id="experience" className="scroll-mt-20 py-8">
       <SectionHeader cmd="git log --oneline" comment="experience" />
       <div className="win">
         <div className="win-bar">

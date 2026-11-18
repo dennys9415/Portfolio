@@ -2,7 +2,7 @@ import SectionHeader from "@/components/SectionHeader";
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 py-16">
+    <section id="about" className="scroll-mt-20 py-8">
       <SectionHeader cmd="cat about.md" />
       <div className="win">
         <div className="win-bar">

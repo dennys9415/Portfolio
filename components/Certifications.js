@@ -10,7 +10,7 @@ const certs = [
 
 export default function Certifications() {
   return (
-    <section id="certs" className="scroll-mt-20 py-16">
+    <section id="certs" className="scroll-mt-20 py-8">
       <SectionHeader cmd="cat certs.txt" />
       <div className="win">
         <div className="win-bar">

@@ -23,7 +23,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="pb-8 pt-12 sm:pt-16">
       <div className="win shadow-2xl">
         <div className="win-bar">
           <span className="dot bg-[#ff5f57]" />

@@ -96,7 +96,7 @@ body {
   }
 
   .section-cmd {
-    @apply mb-8 flex items-center gap-2 font-mono text-sm;
+    @apply mb-5 flex items-center gap-2 font-mono text-sm;
   }
 }
 

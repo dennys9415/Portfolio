@@ -92,7 +92,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 py-16">
+    <section id="skills" className="scroll-mt-20 py-8">
       <SectionHeader cmd="ls ~/skills" comment={`${groups.length} directories`} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map(({ icon: Icon, dir, items }) => (
