@@ -54,7 +54,7 @@ export default function ScrollFooter({ spacer = true, percent = true }) {
       </p>
       {/* Bottom right: scroll percentage over a thin cyan bar */}
       <div
-        className={`${overlay} ${percent ? "flex" : "hidden"} w-[54px] flex-col items-end gap-1.5 text-white/80 md:w-[64px]`}
+        className={`${overlay} ${percent ? "hidden md:flex" : "hidden"} w-[54px] flex-col items-end gap-1.5 text-white/80 md:w-[64px]`}
         style={{ right: "calc(env(safe-area-inset-right, 0px) + clamp(14px, 2.4vw, 32px))", bottom: BOTTOM }}
       >
         <span ref={num} aria-hidden="true" className="tabular-nums">

@@ -13,9 +13,9 @@ export default function Contact() {
       <Frame className="mt-12 grid gap-10 bg-sb-black/60 p-7 md:grid-cols-2 md:p-12">
         <div>
           <p className="text-[16px] leading-relaxed text-white/75">Available for contract work. Tell me about the role or the stack and I&apos;ll get back to you.</p>
-          <a href={`mailto:${person.email}`} className={`mt-6 inline-flex items-center gap-3 break-all font-display text-[clamp(20px,2.4vw,30px)] tracking-[-0.02em] text-sb-glow transition hover:text-white ${focus}`}>
+          <a href={`mailto:${person.email}`} className={`mt-6 inline-flex items-center gap-3 font-display text-[clamp(17px,2.4vw,30px)] tracking-[-0.02em] text-sb-glow transition hover:text-white ${focus}`}>
             <Mail className="h-6 w-6 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            {person.email}
+            <span>{person.email}</span>
           </a>
           <p className="mt-4 text-[14px] text-white/55">Prefer LinkedIn? Message me there.</p>
         </div>

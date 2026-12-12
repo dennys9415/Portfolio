@@ -60,6 +60,19 @@ const perViewport = [
     const edu = (await page.locator('#education').textContent()) ?? '';
     check(`[${vp.name}] education names the university`, edu.includes('Universidad Politécnica Salesiana'));
   },
+  // Final review fixes
+  async ({ page, vp }) => {
+    if (vp.name !== '390') return;
+    const pct = await page.$$eval('footer [aria-hidden="true"].tabular-nums', (els) => els.some((e) => e.offsetParent !== null));
+    check(`[${vp.name}] scroll % hidden on phones`, !pct);
+    const email = await page.locator('#contact a[href^="mailto:"]').evaluate((el) => {
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      return el.getBoundingClientRect().height <= fs * 1.8;
+    });
+    check(`[${vp.name}] email stays on one line`, email);
+    const headerContact = await page.locator('header a[href="#contact"]:visible').count();
+    check(`[${vp.name}] header shows a Contact link on phones`, headerContact >= 1);
+  },
   // Task 4: page shell
   async ({ page, vp }) => {
     const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));

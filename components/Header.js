@@ -34,6 +34,10 @@ export default function Header() {
             </a>
           ))}
         </nav>
+        <div className="flex items-center gap-2 md:hidden">
+        <a href="#contact" className={`inline-flex h-10 items-center bg-sb-glow px-4 font-mono text-[11px] uppercase tracking-[0.22em] text-sb-black ${focus}`}>
+          Contact
+        </a>
         <button
           type="button"
           className={`inline-flex h-10 items-center border border-white/25 px-4 font-mono text-[11px] uppercase tracking-[0.25em] md:hidden ${focus}`}
@@ -43,6 +47,7 @@ export default function Header() {
         >
           {open ? "Close" : "Menu"}
         </button>
+        </div>
       </div>
       <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-sb-line bg-sb-black px-6 pb-4 md:hidden">
         {nav.map((l) => (
