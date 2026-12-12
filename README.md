@@ -14,7 +14,7 @@ Open **http://localhost:3100** (hot reload; the code is mounted as a volume). St
 
 All copy lives in `lib/content.js`; components in `components/` only lay it out. Facts follow the company site first and the CV second. The page never shows a phone number, home location, dates or a CV link (`tests/content.test.mjs` fails if one appears).
 
-Portrait: `public/photo/dennys-cutout.png`, made with `swift scripts/cutout.swift <in.png> <out.png>` (Apple Vision, on-device) and `sips -Z 900`.
+Portrait: `public/photo/dennys-transparent.png` (transparent PNG supplied by Dennys, resized with `sips -Z 900`). `scripts/cutout.swift` (Apple Vision, on-device) can cut out a new photo if needed.
 
 ## Checks
 
