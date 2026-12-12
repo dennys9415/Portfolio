@@ -39,6 +39,15 @@ const perViewport = [
       check(`[${vp.name}] no horizontal overflow`, over <= 0, `${over}px`);
     }
   },
+  // Task 6: about and experience
+  async ({ page, vp }) => {
+    const orgs = await page.$$eval('[data-org]', (els) => els.map((e) => e.getAttribute('data-org')));
+    const want = ['Singularity Box', 'LCube Studios', 'Slingshot', 'Crypto Repair', 'Skytechnosa', 'CNT'];
+    check(`[${vp.name}] experience lists 6 orgs in order`, JSON.stringify(orgs) === JSON.stringify(want), JSON.stringify(orgs));
+    const lcube = (await page.locator('[data-org="LCube Studios"]').textContent().catch(() => '')) ?? '';
+    check(`[${vp.name}] Kaplan appears under LCube`, lcube.includes('Kaplan'));
+    check(`[${vp.name}] 9 skill groups`, (await page.locator('[data-skill-group]').count()) === 9);
+  },
   // Task 4: page shell
   async ({ page, vp }) => {
     const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));
