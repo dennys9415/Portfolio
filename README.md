@@ -1,28 +1,39 @@
 # Dennys Cedeño — Portfolio (v2)
 
-Rediseño del portafolio personal con estética **terminal / code** (Next.js 14 + Tailwind), para revisar localmente en Docker antes de subirlo.
+Personal portfolio with a **terminal / code** look (Next.js 14 + Tailwind). Live at https://dennys.thesingularitybox.com (Coolify builds branch `main-v2`).
 
-## Correr localmente
+## Run locally
 
 ```bash
-cd dennys-portfolio
 docker compose up --build
 ```
 
-Abre **http://localhost:3100**. Hot-reload activo (el código está montado como volumen).
+Open **http://localhost:3100**. Hot reload is on (the code is mounted as a volume).
 
-Detener: `docker compose down`
+Stop: `docker compose down`
 
-## Estructura
+## Structure
 
 ```
-app/            layout, estilos globales (tema terminal), favicon, página
-components/      TerminalNav, Hero (typing), About, Skills, Experience,
-                 Projects, Certifications, Contact, Footer, SectionHeader
+app/            layout, global styles (terminal theme), favicon, page
+components/     TerminalNav, Hero (typing), About, Skills, Experience,
+                Projects, Certifications, Contact, Footer, SectionHeader
 ```
 
-## Notas
+## Notes
 
-- Estilo terminal: monospace, verde terminal, ventana tipo consola, prompt y cursor.
-- Contenido de experiencia/proyectos parcialmente de ejemplo — reemplázalo por lo real.
-- Es un mockup de una sola página (scroll); las páginas de detalle de proyectos se agregan después si se quiere.
+- Terminal style: monospace, terminal green, console-like window, prompt and cursor.
+- Single scrolling page; project detail pages can be added later.
+
+## How this version looks — v2 (terminal theme)
+Captured 2026-12-12 from https://dennys.thesingularitybox.com.
+
+| Desktop (hero) | Phone (hero) |
+|---|---|
+| ![Portfolio v2 desktop hero](docs/screenshots/v2-desktop-hero.jpg) | ![Portfolio v2 phone hero](docs/screenshots/v2-mobile-hero.jpg) |
+
+<details><summary>Full page (desktop)</summary>
+
+![Portfolio v2 full page](docs/screenshots/v2-desktop-full.jpg)
+
+</details>
