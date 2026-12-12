@@ -17,7 +17,7 @@ It should share the visual language of the new company site (v5, live on thesing
 ## Non-goals
 - No CV / resume download or printable resume (Kira sends the CV separately).
 - No blog, no project detail pages (products link to the company's own project pages).
-- No education section for now (data not available).
+- No phone number, home location or dates on the page (they stay in the CV).
 
 ## Anti-goals (failure even if it works)
 - Looks like the company sales page or pushes services/pricing.
@@ -41,13 +41,25 @@ It should share the visual language of the new company site (v5, live on thesing
 - **Style:** v5 look (black `#05070b`, navy, cyan `#8ef0f5`, glow `#c9fbfd`, muted `#8fa3ad`; General Sans headings, Inter body, JetBrains Mono labels) with the **main-v4 glowing portal frame** around the photo in the hero. Calmer than the company site.
 - **Photo:** in the hero inside the glowing frame. Background removed so Kira sits on the dark ground; if the cut-out isn't clean (hair edges), use the original with a dark/cyan duotone treatment inside the frame instead.
 - **No CV.**
+- **Source of truth for facts: Kira's CV** (`~/Downloads/CV.pdf`, read 2026-12-12; not committed, not linked). The portfolio must agree with the CV the recruiter already has. Where the company site's anonymous work cases differ from the CV (e.g. "40% lower infra cost" vs CV "~30% cost reduction, ~40% faster deploys"), the CV wins.
+- **Clients and employers are named** (Kira, 2026-12-12), Kaplan included. Results sit under the role or client they came from instead of a separate anonymous case list.
+- **No availability details** (location, time zone, remote/on-site, work authorization): those live in the CV Kira sends. The hero keeps only "Available for contract work".
+- **No dates in Experience** (also in the CV). Experience reads as role · org · one line, ordered current first; no "present/recent/earlier" labels, no timeline axis, so missing dates don't stand out.
 - **Page order (single page, anchor nav):**
-  1. **Hero** — photo in glowing frame; name; title (current: "DevOps, Network & AI Engineer"); status line "Available for contract work"; one-line summary; buttons: Contact me (primary), LinkedIn, GitHub.
-  2. **What I do** — 4–5 short discipline lines (cloud & DevOps, networking, security, software & APIs, AI) + stack chips.
-  3. **Experience** — the five roles from the current portfolio (Singularity Box, LCube Studios, Slingshot, Crypto Repair, Skytechnosa), newest first, role · org · period + one line each.
-  4. **Selected work** — results with numbers (the company site's work cases: 40% lower infra cost, 99.9% uptime, 5x faster search, etc.) and own products (Orbit, Signalix, Sinapsis, GraphNova) linking to `thesingularitybox.com/projects/<slug>`.
-  5. **Certifications** — the 7 from the company site (Microsoft ×4, Cisco CCNA, AWS CCP, Fortinet NSE 2), names only, no dates.
-  6. **Contact** — email `dennys@thesingularitybox.com`, LinkedIn, GitHub, Instagram (`singularity_box`), company site.
+  1. **Hero** — photo in glowing frame; name; title from the CV: "DevOps · Cloud & Security Engineer (DevSecOps)" with "AWS & Azure · AI Automation" as the sub-line; status line "Available for contract work"; one-line summary; buttons: Contact me (primary), LinkedIn, GitHub.
+  2. **What I do** — short summary (from the CV's professional summary: 5+ years, AWS & Azure, security remediation, cost optimization, 20–30+ production servers, healthcare & education platforms) + skill groups from the CV as chips: DevOps & Automation, Cloud, Security (DevSecOps), Monitoring, Programming, Networking, Databases & APIs, AI & Automation, Cloud cost / FinOps.
+  3. **Experience** — from the CV, current first, role · org, no dates or locations, 2–4 bullets each with the CV's numbers:
+   - Singularity Box — Founder & Lead Engineer (own company; products below).
+   - LCube Studios — DevOps, Cloud & Security Engineer (Contractor): 20–30+ production servers; CI/CD with Jenkins/Docker (~40% faster deploys); ~30% lower costs; Grafana/Prometheus monitoring; AI workflows (OpenAI, Claude, Ollama, DeepSeek, n8n). Client work listed under it: **Kaplan** (security remediation, EOL server migration, Orca Security & Qualys audits), **Giving Gap** (Azure, RBAC, APIs/Zapier automation), **HeyBob** (AI iOS app for medical research), **AMA** (migration, Coolify, API, iOS app).
+   - Slingshot — Systems Architecture & Security Engineer (Contractor): VoIP infrastructure, infrastructure & security audits, web scraping APIs in Python, audio-to-text app.
+   - Crypto Repair — DevOps Engineer / Network Administrator: CI/CD, Docker automation, production infra, monitoring, security.
+   - Skytechnosa — NOC/SOC Engineer: banking & corporate networks across Ecuador, 1,000+ network devices (Fortinet), VLAN/VPN.
+   - CNT — Technical Support (optional, one line; builder may drop it if the list feels long).
+  4. **Highlights** — 4 big numbers from the CV across the top of the page or under the hero: 5+ years · 20–30+ production servers · ~40% faster deploys · ~30% lower cloud costs (plus 1,000+ network devices if it fits).
+5. **Products** — own products built under Singularity Box (Orbit, Signalix, Sinapsis, GraphNova) linking to `thesingularitybox.com/projects/<slug>`.
+  6. **Certifications** — the 7 from the CV (Microsoft DevOps Engineer Expert, Azure Administrator Associate, Azure Developer Associate, Azure Fundamentals; AWS Cloud Practitioner; Cisco CCNA; Fortinet NSE 1, 2, 3), names only, no dates.
+7. **Education & languages** — Bachelor's in Electronic & Telecommunications Engineering, Universidad Politécnica Salesiana (Ecuador); Spanish (native), English (professional). One compact row.
+  8. **Contact** — email `dennys@thesingularitybox.com`, LinkedIn, GitHub, Instagram (`singularity_box`), company site.
 - **Footer:** small fixed "© 2026 Dennys Cedeño" + scroll % overlay, like v5.
 
 ## Left to the builder
