@@ -86,7 +86,17 @@ const perViewport = [
 ];
 
 /** Checks that need their own browser context. Each gets { browser, base }. */
-const special = [];
+const special = [
+  // Task 8: reduced motion shows everything at once
+  async ({ browser, base }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(base, { waitUntil: 'networkidle' });
+    const hidden = await page.$$eval('[data-section]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').map((e) => e.id));
+    check('[reduced] every section visible', hidden.length === 0, hidden.join(','));
+    await ctx.close();
+  },
+];
 
 mkdirSync('qa', { recursive: true });
 const browser = await chromium.launch();

@@ -7,7 +7,7 @@ import { person, links } from "@/lib/content";
 const focus = "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-sb-cyan";
 const ICONS = { LinkedIn: Linkedin, GitHub: Github };
 
-// Name, title and availability on the left; Kira's portrait inside the glowing portal on the right.
+// Name, title and availability on the left; the portrait inside the glowing portal on the right.
 export default function Hero() {
   const social = links.filter((l) => ICONS[l.label]);
   return (
