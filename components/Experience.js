@@ -1,68 +1,47 @@
-import SectionHeader from "@/components/SectionHeader";
+import Section from "@/components/Section";
+import { experience } from "@/lib/content";
 
-// Real orgs from your work history — add exact dates whenever you like.
-const commits = [
-  {
-    hash: "a1b2c3d",
-    role: "Founder & Lead Engineer",
-    org: "Singularity Box",
-    period: "present",
-    desc: "Design, deploy and operate full tech stacks for startups and companies — cloud, DevOps, networking, security and AI — and build our own products: Sinapsis, GraphNova, Signalix and Orbit.",
-  },
-  {
-    hash: "e4f5a6b",
-    role: "DevOps Engineer — Contractor",
-    org: "Lcube Studios",
-    period: "present",
-    desc: "DevOps, infrastructure and monthly maintenance for multiple client platforms on AWS, Azure and Linode, including Giving Gap and Kaplan.",
-  },
-  {
-    hash: "f6a7b8c",
-    role: "Infrastructure Engineer",
-    org: "Slingshot",
-    period: "present",
-    desc: "VoIP telephony on Asterisk and a large-scale web scraping engine for a business phone provider serving the US and Canada.",
-  },
-  {
-    hash: "c7d8e9f",
-    role: "Infrastructure & DevOps",
-    org: "Crypto Repair",
-    period: "recent",
-    desc: "Application development, networking maintenance and cloud infrastructure — containers, CI/CD, provisioning and monitoring.",
-  },
-  {
-    hash: "b3c4d5e",
-    role: "Network & Cybersecurity Engineer",
-    org: "Skytechnosa (Ecuador)",
-    period: "earlier",
-    desc: "Networking infrastructure, cybersecurity and monitoring for national banks and companies — SD-WAN and Wi-Fi solutions.",
-  },
-];
+const Points = ({ items }) => (
+  <ul className="space-y-2.5">
+    {items.map((p) => (
+      <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-white/75">
+        <span aria-hidden="true" className="mt-[10px] h-px w-3 shrink-0 bg-sb-cyan/70" />
+        {p}
+      </li>
+    ))}
+  </ul>
+);
 
+// One hairline row per employer, current first. No dates by design (they live in the CV).
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20 py-8">
-      <SectionHeader cmd="git log --oneline" comment="experience" />
-      <div className="win">
-        <div className="win-bar">
-          <span className="cmd-green">~/career (main)</span>
-        </div>
-        <ol className="divide-y divide-term-border">
-          {commits.map((c) => (
-            <li key={c.hash} className="p-5 sm:p-6">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <span className="text-yellow-500/80">{c.hash}</span>
-                <span className="font-semibold text-white">{c.role}</span>
-                <span className="text-zinc-500">@ {c.org}</span>
-                <span className="ml-auto rounded border border-term-border px-2 py-0.5 text-[11px] text-green">
-                  {c.period}
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{c.desc}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+    <Section id="work" label="Experience" title="Where I've worked">
+      <ol className="mt-12 border-t border-sb-line">
+        {experience.map((e) => (
+          <li key={e.org} data-org={e.org} className="grid gap-5 border-b border-sb-line py-9 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-12">
+            <div>
+              <h3 className="font-display text-[26px] font-normal leading-tight tracking-[-0.02em] text-white">{e.org}</h3>
+              <p className="mt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[0.2em] text-sb-muted">{e.role}</p>
+            </div>
+            <div>
+              <Points items={e.points} />
+              {e.clients ? (
+                <div className="mt-8">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-sb-muted">Client work</p>
+                  <ul className="mt-4 grid gap-6 border-l border-sb-line pl-5 lg:grid-cols-2">
+                    {e.clients.map((c) => (
+                      <li key={c.name}>
+                        <p className="font-display text-[18px] text-sb-cyan">{c.name}</p>
+                        <div className="mt-2"><Points items={c.points} /></div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }

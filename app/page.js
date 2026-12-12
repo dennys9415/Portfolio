@@ -1,27 +1,20 @@
-import TerminalNav from "@/components/TerminalNav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Certifications from "@/components/Certifications";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Header from "@/components/editorial/Header";
+import { Hero, Story, Record, Proof, Close } from "@/components/editorial/Sections";
+import ScrollFX from "@/components/editorial/ScrollFX";
 
+// Editorial direction (proto/editorial), inspired by the structure of luismunoz.xyz in the Singularity Box palette.
 export default function Home() {
   return (
     <>
-      <TerminalNav />
-      <main className="container-x">
+      <Header />
+      <main id="top">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certifications />
-        <Contact />
+        <Story />
+        <Record />
+        <Proof />
+        <Close />
       </main>
-      <Footer />
+      <ScrollFX />
     </>
   );
 }

@@ -1,88 +1,46 @@
-"use client";
+import Image from "next/image";
+import { Github, Linkedin } from "lucide-react";
+import Portal from "@/components/ui/Portal";
+import { Label } from "@/components/ui/Frame";
+import { person, links } from "@/lib/content";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, FolderGit2 } from "lucide-react";
+const focus = "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-sb-cyan";
+const ICONS = { LinkedIn: Linkedin, GitHub: Github };
 
-const COMMAND = "whoami";
-
+// Name, title and availability on the left; the portrait inside the glowing portal on the right.
 export default function Hero() {
-  const [typed, setTyped] = useState("");
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let i = 0;
-    const id = setInterval(() => {
-      i += 1;
-      setTyped(COMMAND.slice(0, i));
-      if (i >= COMMAND.length) {
-        clearInterval(id);
-        setTimeout(() => setDone(true), 250);
-      }
-    }, 90);
-    return () => clearInterval(id);
-  }, []);
-
+  const social = links.filter((l) => ICONS[l.label]);
   return (
-    <section className="pb-8 pt-12 sm:pt-16">
-      <div className="win shadow-2xl">
-        <div className="win-bar">
-          <span className="dot bg-[#ff5f57]" />
-          <span className="dot bg-[#febc2e]" />
-          <span className="dot bg-[#28c840]" />
-          <span className="ml-2 text-xs text-zinc-500">~/dennys — zsh</span>
-        </div>
-
-        <div className="p-6 text-sm leading-relaxed sm:p-10">
-          {/* command line */}
-          <p className="text-zinc-400">
-            <span className="prompt">dennys@singularity</span>
-            <span className="text-zinc-600">:</span>
-            <span className="text-blue-400">~</span>
-            <span className="text-zinc-600">$ </span>
-            <span className="text-zinc-100">{typed}</span>
-            {!done && <span className="cursor" />}
-          </p>
-
-          {/* output */}
-          {done && (
-            <div className="animate-fade-up">
-              <p className="mt-4 text-xs uppercase tracking-[0.3em] text-green">
-                Dennys Cedeño
-              </p>
-              <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight text-white text-glow sm:text-6xl">
-                DevOps, Network
-                <br />
-                &amp; AI Engineer<span className="text-green glow-soft">.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-                I design, build and operate modern products and the
-                infrastructure behind them — networking, cloud, security,
-                software and AI agents. Certified, hands-on, end to end.
-              </p>
-
-              <p className="mt-6 text-zinc-400">
-                <span className="prompt">dennys@singularity</span>
-                <span className="text-zinc-600">:</span>
-                <span className="text-blue-400">~</span>
-                <span className="text-zinc-600">$ </span>
-                <span className="text-zinc-100">./explore</span>
-                <span className="cursor" />
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href="#projects" className="btn-term">
-                  <FolderGit2 className="h-4 w-4" />
-                  view projects
-                </a>
-                <a href="#contact" className="btn-ghost">
-                  contact me
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          )}
+    <section id="hero" data-section className="grid items-center gap-14 pb-20 pt-28 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-20 lg:pb-28 lg:pt-44">
+      <div className="order-2 lg:order-none">
+        <Label>Portfolio</Label>
+        <h1 className="mt-7 font-display text-[clamp(44px,6.2vw,92px)] font-normal leading-[0.98] tracking-[-0.04em] text-white">{person.name}</h1>
+        <p className="mt-6 font-display text-[clamp(20px,2vw,28px)] leading-snug tracking-[-0.02em] text-sb-glow">{person.title}</p>
+        <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.22em] text-sb-muted">{person.subtitle}</p>
+        <p className="mt-7 inline-flex items-center gap-3 border border-sb-cyan/40 bg-sb-cyan/[0.06] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-sb-glow">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sb-cyan shadow-[0_0_10px_#8ef0f5]" />
+          {person.status}
+        </p>
+        <p className="mt-7 max-w-[36rem] text-[16px] leading-relaxed text-white/75">{person.summary}</p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <a href="#contact" className={`inline-flex items-center gap-3 bg-sb-glow px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.25em] text-sb-black transition hover:bg-white ${focus}`}>
+            Contact me <span aria-hidden="true">→</span>
+          </a>
+          {social.map((l) => {
+            const Icon = ICONS[l.label];
+            return (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 border border-white/20 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/80 transition hover:border-sb-cyan hover:text-sb-cyan ${focus}`}>
+                <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> {l.label}
+              </a>
+            );
+          })}
         </div>
       </div>
+      <Portal className="order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-none lg:max-w-[440px]">
+        <div className="relative aspect-square overflow-hidden">
+          <Image src={person.photo.src} alt={person.photo.alt} width={900} height={900} priority sizes="(min-width: 1024px) 440px, 360px" className="absolute inset-x-[22px] bottom-[22px] h-[82%] w-[calc(100%-44px)] object-contain object-bottom md:inset-x-[30px] md:bottom-[30px] md:w-[calc(100%-60px)]" />
+        </div>
+      </Portal>
     </section>
   );
 }

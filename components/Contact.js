@@ -1,76 +1,39 @@
-import SectionHeader from "@/components/SectionHeader";
-import { Mail, Globe, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
+import { Github, Globe, Instagram, Linkedin, Mail } from "lucide-react";
+import Section from "@/components/Section";
+import Frame from "@/components/ui/Frame";
+import { person, links } from "@/lib/content";
 
-const channels = [
-  {
-    icon: Mail,
-    label: "email",
-    value: "dennys@thesingularitybox.com",
-    href: "mailto:dennys@thesingularitybox.com",
-  },
-  {
-    icon: Globe,
-    label: "company",
-    value: "thesingularitybox.com",
-    href: "https://thesingularitybox.com",
-  },
-  {
-    icon: Github,
-    label: "github",
-    value: "github.com/dennys9415",
-    href: "https://github.com/dennys9415",
-  },
-  {
-    icon: Linkedin,
-    label: "linkedin",
-    value: "linkedin.com/in/dcedenor",
-    href: "https://www.linkedin.com/in/dcedenor/",
-  },
-  {
-    icon: Instagram,
-    label: "instagram",
-    value: "@singularity_box",
-    href: "https://www.instagram.com/singularity_box/",
-  },
-];
+const ICONS = { Linkedin, Github, Instagram, Globe };
+const focus = "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-sb-cyan";
 
+// Email first, then the profile links.
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 py-8">
-      <SectionHeader cmd="./contact.sh" />
-      <div className="win">
-        <div className="win-bar">
-          <span className="dot bg-[#ff5f57]" />
-          <span className="dot bg-[#febc2e]" />
-          <span className="dot bg-[#28c840]" />
+    <Section id="contact" label="Contact" title="Let's work together" className="pb-32">
+      <Frame className="mt-12 grid gap-10 bg-sb-black/60 p-7 md:grid-cols-2 md:p-12">
+        <div>
+          <p className="text-[16px] leading-relaxed text-white/75">Available for contract work. Tell me about the role or the stack and I&apos;ll get back to you.</p>
+          <a href={`mailto:${person.email}`} className={`mt-6 inline-flex items-center gap-3 font-display text-[clamp(17px,2.4vw,30px)] tracking-[-0.02em] text-sb-glow transition hover:text-white ${focus}`}>
+            <Mail className="h-6 w-6 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <span>{person.email}</span>
+          </a>
+          <p className="mt-4 text-[14px] text-white/55">Prefer LinkedIn? Message me there.</p>
         </div>
-        <div className="p-6 sm:p-8">
-          <p className="text-sm text-zinc-400">
-            <span className="prompt">$</span> echo &quot;Let&apos;s build
-            something.&quot;
-          </p>
-          <p className="mt-2 text-lg text-white">
-            Open to freelance, collaborations and interesting problems.
-          </p>
-
-          <div className="mt-6 space-y-3">
-            {channels.map(({ icon: Icon, label, value, href }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                className="group flex items-center gap-3 rounded-md border border-term-border bg-white/[0.02] px-4 py-3 text-sm transition hover:border-green/40"
-              >
-                <Icon className="h-4 w-4 text-green" strokeWidth={1.8} />
-                <span className="w-20 text-zinc-500">{label}</span>
-                <span className="text-zinc-200 group-hover:text-green">{value}</span>
-                <ArrowUpRight className="ml-auto h-4 w-4 text-zinc-600 transition group-hover:text-green" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+        <ul className="divide-y divide-sb-line border-y border-sb-line">
+          {links.map((l) => {
+            const Icon = ICONS[l.icon];
+            return (
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className={`group flex items-center gap-4 py-4 text-white/80 transition hover:text-sb-cyan ${focus}`}>
+                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="font-mono text-[12px] uppercase tracking-[0.22em]">{l.label}</span>
+                  <span aria-hidden="true" className="ml-auto text-white/40 group-hover:text-sb-cyan">↗</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </Frame>
+    </Section>
   );
 }
