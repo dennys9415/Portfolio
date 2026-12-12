@@ -21,3 +21,10 @@
 ::selection {
   background: rgba(142, 240, 245, 0.25);
 }
+
+/* Glowing portal (from the company site's contact page). */
+@keyframes portalBreathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.portal-breathe { animation: portalBreathe 7s ease-in-out infinite; }

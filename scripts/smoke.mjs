@@ -22,6 +22,23 @@ const perViewport = [
   async ({ page, vp }) => {
     check(`[${vp.name}] exactly one h1`, (await page.locator('h1').count()) === 1);
   },
+  // Task 5: hero and highlights
+  async ({ page, vp }) => {
+    const h1 = (await page.locator('h1').first().textContent()) ?? '';
+    check(`[${vp.name}] h1 contains "Dennys Cedeño"`, h1.includes('Dennys Cedeño'), h1);
+    const hero = (await page.locator('#hero').textContent()) ?? '';
+    check(`[${vp.name}] status says "Available for contract work"`, hero.includes('Available for contract work'));
+    const alt = (await page.locator('#hero img').first().getAttribute('alt').catch(() => '')) ?? '';
+    check(`[${vp.name}] hero img alt contains "Dennys"`, alt.includes('Dennys'), alt);
+    const cta = await page.locator('#hero a', { hasText: 'Contact me' }).first().getAttribute('href').catch(() => null);
+    check(`[${vp.name}] Contact me links to #contact`, cta === '#contact', String(cta));
+    const hl = (await page.locator('#highlights').textContent()) ?? '';
+    check(`[${vp.name}] highlights show 40% and 99.9%`, hl.includes('40%') && hl.includes('99.9%'));
+    if (vp.name === '390') {
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`[${vp.name}] no horizontal overflow`, over <= 0, `${over}px`);
+    }
+  },
   // Task 4: page shell
   async ({ page, vp }) => {
     const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));
