@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Github, Instagram, Linkedin, Globe, Mail } from "lucide-react";
 import Reveal from "./Reveal";
+import Words from "./Words";
 import { person, editorial, highlights, certifications, products, links } from "@/lib/content";
 
 const focus = "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-sb-cyan";
@@ -31,7 +32,13 @@ export function Hero() {
         <Reveal delay={120}>
           <h1 className="mt-8 max-w-[15ch] text-[clamp(44px,7.2vw,112px)] lg:max-w-none font-extralight leading-[1.02] tracking-[-0.035em] text-[#f3f7f8]">
             {editorial.statement.map((l, i) => (
-              <span key={l} className={`block ${i === editorial.statement.length - 1 ? "text-sb-cyan" : ""}`}>{l}</span>
+              <span key={l} className={`block ${i === editorial.statement.length - 1 ? "text-sb-cyan" : ""}`}>
+                {l.split(" ").map((w, j) => (
+                  <span key={j}>
+                    <span className="inline-block animate-fade-up" style={{ animationDelay: `${150 + (i * 3 + j) * 90}ms` }}>{w}</span>{" "}
+                  </span>
+                ))}
+              </span>
             ))}
           </h1>
         </Reveal>
@@ -48,24 +55,23 @@ export function Hero() {
 
 export function Story() {
   return (
-    <section id="story" data-section className="relative bg-[#e9f2f3] text-[#071016]">
+    <section id="story" data-section className="relative border-t border-white/10 bg-[#04060a] text-white">
       <div className={`grid items-end gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20 ${wrap}`}>
         <Reveal className="relative mx-auto w-full max-w-[460px] lg:mx-0">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(160deg,#0b1b24,#04060a_70%)]">
-            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_25%,rgba(142,240,245,0.35),transparent_70%)]" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#04060a]">
             <Image src={person.photo.src} alt={person.photo.alt} width={900} height={900} sizes="(min-width: 1024px) 460px, 90vw" className="absolute inset-x-0 bottom-0 h-[88%] w-full object-contain object-bottom grayscale contrast-[1.12]" />
           </div>
-          <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-[#071016]/55">{person.name}, {person.subtitle}</p>
+          <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-white/45">{person.name}, {person.subtitle}</p>
         </Reveal>
         <div>
-          <Reveal><p className="text-[11px] uppercase tracking-[0.22em] text-[#0b6f78]">The story</p></Reveal>
+          <Reveal><p className="text-[11px] uppercase tracking-[0.22em] text-sb-cyan">The story</p></Reveal>
           {editorial.story.map((p, i) => (
             <Reveal key={p.slice(0, 20)} delay={100 + i * 100}>
-              <p className="mt-6 text-[clamp(18px,1.6vw,23px)] font-light leading-[1.6] text-[#071016]/80">{p}</p>
+              <p className="mt-6 text-[clamp(18px,1.6vw,23px)] font-light leading-[1.6] text-white/75"><Words>{p}</Words></p>
             </Reveal>
           ))}
           <Reveal delay={320}>
-            <p className="mt-12 border-l-2 border-[#0b6f78] pl-6 text-[clamp(24px,2.6vw,38px)] font-light italic leading-[1.25] tracking-[-0.02em]">{editorial.pull}</p>
+            <p className="mt-12 border-l-2 border-sb-cyan pl-6 text-white text-[clamp(24px,2.6vw,38px)] font-light italic leading-[1.25] tracking-[-0.02em]">{editorial.pull}</p>
           </Reveal>
         </div>
       </div>
@@ -80,21 +86,21 @@ export function Record() {
       <div className={`relative ${wrap}`}>
         <Reveal><p className={eyebrow}>The record</p></Reveal>
         <Reveal delay={100}>
-          <h2 className="mt-6 max-w-[16ch] text-[clamp(36px,5vw,76px)] font-extralight leading-[1.05] tracking-[-0.03em]">Not a CV. A track record.</h2>
+          <h2 className="mt-6 max-w-[16ch] text-[clamp(36px,5vw,76px)] font-extralight leading-[1.05] tracking-[-0.03em]"><Words>Not a CV. A track record.</Words></h2>
         </Reveal>
         <ol className="mt-16 border-t border-white/12">
           {editorial.record.map((r) => (
             <li key={r.n} className="border-b border-white/12">
-              <Reveal className="grid gap-6 py-12 md:grid-cols-[90px_minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10 md:py-16">
-                <span className="text-[clamp(40px,4vw,60px)] font-extralight leading-none text-white/35">{r.n}</span>
+              <div className="grid gap-6 py-12 md:grid-cols-[90px_minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10 md:py-16">
+                <span className="text-[clamp(40px,4vw,60px)] font-extralight leading-none text-white/35"><Words>{r.n}</Words></span>
                 <h3 className="text-[clamp(26px,2.4vw,36px)] font-light leading-[1.15] tracking-[-0.02em]">
-                  {r.title.map((t) => <span key={t} className="block">{t}</span>)}
+                  {r.title.map((t) => <Words key={t} className="block">{t}</Words>)}
                 </h3>
                 <div>
-                  <p className="text-[17px] font-light leading-relaxed text-white/90">{r.lead}</p>
-                  <p className="mt-4 text-[16px] font-light leading-relaxed text-white/55">{r.body}</p>
+                  <p className="text-[17px] font-light leading-relaxed text-white/90"><Words>{r.lead}</Words></p>
+                  <p className="mt-4 text-[16px] font-light leading-relaxed text-white/55"><Words>{r.body}</Words></p>
                 </div>
-              </Reveal>
+              </div>
             </li>
           ))}
         </ol>
@@ -103,15 +109,27 @@ export function Record() {
   );
 }
 
+/** "40%" → counts 0→40 then shows the suffix; ranges like "20–30+" stay as text. */
+function Count({ value }) {
+  const m = /^(\d+(?:\.\d+)?)(\D*)$/.exec(value);
+  if (!m) return value;
+  return (
+    <>
+      <span data-count={m[1]}>{m[1]}</span>
+      {m[2]}
+    </>
+  );
+}
+
 export function Proof() {
   return (
     <section id="proof" data-section className="scroll-mt-16 bg-[#071016] py-24 md:py-32">
       <div className={wrap}>
         <Reveal><p className={eyebrow}>Proof</p></Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-y-12 md:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 md:gap-x-12">
           {highlights.map((h, i) => (
             <Reveal key={h.label} delay={i * 80}>
-              <p className="text-[clamp(44px,5.5vw,84px)] font-extralight leading-none tracking-[-0.04em] text-sb-cyan">{h.value}</p>
+              <p className="text-[clamp(40px,4.6vw,76px)] font-extralight leading-none tracking-[-0.04em] text-sb-cyan tabular-nums"><Count value={h.value} /></p>
               <p className="mt-4 max-w-[14rem] text-[13px] font-light leading-snug text-white/60">{h.label}</p>
             </Reveal>
           ))}
