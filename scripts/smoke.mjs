@@ -48,6 +48,18 @@ const perViewport = [
     check(`[${vp.name}] Kaplan appears under LCube`, lcube.includes('Kaplan'));
     check(`[${vp.name}] 9 skill groups`, (await page.locator('[data-skill-group]').count()) === 9);
   },
+  // Task 7: products, certifications, education, contact
+  async ({ page, vp }) => {
+    const prod = await page.$$eval('#products a', (els) => els.map((e) => e.href).filter((h) => h.startsWith('https://www.thesingularitybox.com/projects/')));
+    check(`[${vp.name}] 4 product links to thesingularitybox.com/projects/`, prod.length === 4, String(prod.length));
+    check(`[${vp.name}] 7 certifications`, (await page.locator('#certifications li').count()) === 7);
+    const mail = await page.locator('#contact a[href="mailto:dennys@thesingularitybox.com"]').count();
+    check(`[${vp.name}] contact has mailto:dennys@thesingularitybox.com`, mail >= 1);
+    const bad = await page.$$eval('a[target="_blank"]', (els) => els.filter((e) => !(e.rel || '').includes('noopener')).length);
+    check(`[${vp.name}] external links have rel noopener`, bad === 0, `${bad} without`);
+    const edu = (await page.locator('#education').textContent()) ?? '';
+    check(`[${vp.name}] education names the university`, edu.includes('Universidad Politécnica Salesiana'));
+  },
   // Task 4: page shell
   async ({ page, vp }) => {
     const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));

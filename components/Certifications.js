@@ -1,34 +1,18 @@
-import SectionHeader from "@/components/SectionHeader";
-import { BadgeCheck } from "lucide-react";
+import Section from "@/components/Section";
+import { certifications } from "@/lib/content";
 
-const certs = [
-  { name: "Cisco CCNA", area: "Networking" },
-  { name: "Fortinet Fortigate", area: "Security" },
-  { name: "AWS", area: "Cloud" },
-  { name: "Microsoft Azure", area: "Cloud" },
-];
-
+// Typeset certification names, no dates.
 export default function Certifications() {
   return (
-    <section id="certs" className="scroll-mt-20 py-8">
-      <SectionHeader cmd="cat certs.txt" />
-      <div className="win">
-        <div className="win-bar">
-          <span className="cmd-green">certs.txt</span>
-        </div>
-        <div className="grid gap-px bg-term-border sm:grid-cols-2">
-          {certs.map((c) => (
-            <div
-              key={c.name}
-              className="flex items-center gap-3 bg-term-panel px-5 py-4"
-            >
-              <BadgeCheck className="h-5 w-5 shrink-0 text-green" strokeWidth={1.8} />
-              <span className="text-sm text-white">{c.name}</span>
-              <span className="ml-auto text-xs text-zinc-500">{c.area}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="certifications" label="Certifications" title="Certified across cloud, networking and security">
+      <ul className="mt-12 grid border-l border-t border-sb-line sm:grid-cols-2 lg:grid-cols-4">
+        {certifications.map((c) => (
+          <li key={`${c.issuer}-${c.name}`} className="flex min-h-[120px] flex-col justify-center gap-1.5 border-b border-r border-sb-line p-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-sb-cyan">{c.issuer}</span>
+            <span className="font-display text-[19px] leading-tight text-white">{c.name}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

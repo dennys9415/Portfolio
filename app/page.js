@@ -1,11 +1,14 @@
 import Header from "@/components/Header";
 import ScrollFooter from "@/components/ScrollFooter";
-import Section from "@/components/Section";
 import Starfield from "@/components/ui/Starfield";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
+import Products from "@/components/Products";
+import Certifications from "@/components/Certifications";
+import Education from "@/components/Education";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -18,10 +21,10 @@ export default function Home() {
           <Highlights />
           <About />
           <Experience />
-          <Section id="products" label="Products" title="What I'm building" />
-          <Section id="certifications" label="Certifications" title="Certified" />
-          <Section id="education" label="Education" title="Education & languages" />
-          <Section id="contact" label="Contact" title="Let's work together" />
+          <Products />
+          <Certifications />
+          <Education />
+          <Contact />
         </div>
       </main>
       <ScrollFooter />
