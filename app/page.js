@@ -1,27 +1,8 @@
-import TerminalNav from "@/components/TerminalNav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Certifications from "@/components/Certifications";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-
+// Temporary page while the redesign is built (Task 1 of the plan).
 export default function Home() {
   return (
-    <>
-      <TerminalNav />
-      <main className="container-x">
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <h1 className="font-display">Dennys Cedeño</h1>
+    </main>
   );
 }

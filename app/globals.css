@@ -2,109 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #080b11;
-  /* Alienware moonlight: cyan glow + subtle scanlines */
-  background-image:
-    radial-gradient(55rem 34rem at 78% -12%, rgba(45, 212, 255, 0.12), transparent 60%),
-    radial-gradient(40rem 30rem at 10% 8%, rgba(56, 189, 248, 0.06), transparent 60%),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(45, 212, 255, 0.022) 0px,
-      rgba(45, 212, 255, 0.022) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  background-attachment: fixed;
-}
-
-/* thin cyan scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #080b11;
-}
-::-webkit-scrollbar-thumb {
-  background: #1a2534;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2dd4ff;
+/* Reduced motion: nothing animates, everything is visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 ::selection {
-  background: rgba(45, 212, 255, 0.30);
-  color: #eaf9ff;
-}
-
-@layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-[1080px] px-6;
-  }
-
-  .win {
-    @apply overflow-hidden rounded-xl border border-term-border bg-term-panel/70 backdrop-blur-sm;
-  }
-
-  .win-bar {
-    @apply flex items-center gap-2 border-b border-term-border bg-white/[0.02] px-4 py-2.5;
-  }
-
-  .dot {
-    @apply h-3 w-3 rounded-full;
-  }
-
-  .prompt {
-    @apply text-green;
-  }
-
-  .cmd {
-    @apply font-mono text-sm text-zinc-500;
-  }
-
-  .cmd-green {
-    @apply font-mono text-sm text-green;
-  }
-
-  .cursor {
-    @apply ml-0.5 inline-block h-[1em] w-[0.55em] translate-y-[0.12em] bg-green animate-blink
-      shadow-[0_0_10px_rgba(45,212,255,0.8)];
-  }
-
-  .btn-term {
-    @apply inline-flex items-center gap-2 rounded-md border border-green/50 bg-green/[0.08]
-      px-4 py-2.5 text-sm font-medium text-green shadow-[0_0_16px_rgba(45,212,255,0.15)]
-      transition hover:bg-green/[0.18] hover:shadow-[0_0_28px_rgba(45,212,255,0.5)];
-  }
-
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-md border border-term-border px-4 py-2.5
-      text-sm font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white;
-  }
-
-  .tag {
-    @apply rounded border border-term-border bg-white/[0.02] px-2 py-1 text-[11px] text-zinc-400;
-  }
-
-  .section-cmd {
-    @apply mb-5 flex items-center gap-2 font-mono text-sm;
-  }
-}
-
-@layer utilities {
-  .text-glow {
-    text-shadow: 0 0 24px rgba(45, 212, 255, 0.45);
-  }
-  .glow-soft {
-    text-shadow: 0 0 12px rgba(45, 212, 255, 0.6);
-  }
+  background: rgba(142, 240, 245, 0.25);
 }
