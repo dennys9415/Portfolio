@@ -22,6 +22,29 @@ const perViewport = [
   async ({ page, vp }) => {
     check(`[${vp.name}] exactly one h1`, (await page.locator('h1').count()) === 1);
   },
+  // Task 4: page shell
+  async ({ page, vp }) => {
+    const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));
+    const want = ['hero', 'highlights', 'about', 'work', 'products', 'certifications', 'education', 'contact'];
+    check(`[${vp.name}] sections in order`, JSON.stringify(ids) === JSON.stringify(want), JSON.stringify(ids));
+  },
+  async ({ page, vp }) => {
+    if (vp.name !== '1440') return;
+    await page.click('[data-nav="desktop"] a[href="#work"]');
+    await page.waitForTimeout(1000);
+    const [top, header] = await page.evaluate(() => [
+      document.querySelector('#work h2').getBoundingClientRect().top,
+      document.querySelector('header').getBoundingClientRect().height,
+    ]);
+    check(`[${vp.name}] nav click lands below header`, top >= header, `h2 top ${top}, header ${header}`);
+    await page.goto(page.url().split('#')[0], { waitUntil: 'networkidle' });
+    await page.keyboard.press('Tab');
+    const outline = await page.evaluate(() => {
+      const el = document.activeElement;
+      return el && el.tagName === 'A' ? getComputedStyle(el).outlineStyle : 'not-a-link';
+    });
+    check(`[${vp.name}] first Tab focuses a visible link`, outline !== 'none' && outline !== 'not-a-link', outline);
+  },
 ];
 
 /** Checks that need their own browser context. Each gets { browser, base }. */
