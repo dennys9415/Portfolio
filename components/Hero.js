@@ -38,7 +38,7 @@ export default function Hero() {
       </div>
       <Portal className="order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-none lg:max-w-[440px]">
         <div className="relative aspect-square overflow-hidden">
-          <Image src={person.photo.src} alt={person.photo.alt} width={900} height={900} priority sizes="(min-width: 1024px) 440px, 360px" className="absolute inset-x-[8%] bottom-0 h-[92%] w-[84%] object-contain object-bottom" />
+          <Image src={person.photo.src} alt={person.photo.alt} width={900} height={900} priority sizes="(min-width: 1024px) 440px, 360px" className="absolute inset-x-[22px] bottom-[22px] h-[82%] w-[calc(100%-44px)] object-contain object-bottom md:inset-x-[30px] md:bottom-[30px] md:w-[calc(100%-60px)]" />
         </div>
       </Portal>
     </section>
