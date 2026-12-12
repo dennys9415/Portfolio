@@ -1,9 +1,9 @@
 services:
   web:
     build: .
-    container_name: dennys-portfolio-editorial
+    container_name: dennys-portfolio
     ports:
-      - "3101:3000"
+      - "3100:3000"
     volumes:
       - .:/app
       - /app/node_modules

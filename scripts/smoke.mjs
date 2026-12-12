@@ -21,92 +21,33 @@ const check = (label, ok, detail = '') => {
 const perViewport = [
   async ({ page, vp }) => {
     check(`[${vp.name}] exactly one h1`, (await page.locator('h1').count()) === 1);
-  },
-  // Task 5: hero and highlights
-  async ({ page, vp }) => {
-    const h1 = (await page.locator('h1').first().textContent()) ?? '';
-    check(`[${vp.name}] h1 contains "Dennys Cedeño"`, h1.includes('Dennys Cedeño'), h1);
+    const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));
+    check(`[${vp.name}] sections in order`, JSON.stringify(ids) === JSON.stringify(['hero', 'story', 'record', 'proof', 'contact']), JSON.stringify(ids));
     const hero = (await page.locator('#hero').textContent()) ?? '';
     check(`[${vp.name}] status says "Available for contract work"`, hero.includes('Available for contract work'));
-    const alt = (await page.locator('#hero img').first().getAttribute('alt').catch(() => '')) ?? '';
-    check(`[${vp.name}] hero img alt contains "Dennys"`, alt.includes('Dennys'), alt);
-    const cta = await page.locator('#hero a', { hasText: 'Contact me' }).first().getAttribute('href').catch(() => null);
-    check(`[${vp.name}] Contact me links to #contact`, cta === '#contact', String(cta));
-    const hl = (await page.locator('#highlights').textContent()) ?? '';
-    check(`[${vp.name}] highlights show 40% and 99.9%`, hl.includes('40%') && hl.includes('99.9%'));
+    const alt = (await page.locator('#story img').first().getAttribute('alt')) ?? '';
+    check(`[${vp.name}] portrait alt names Dennys`, alt.includes('Dennys'), alt);
+    check(`[${vp.name}] 4 numbered record entries`, (await page.locator('#record ol > li').count()) === 4);
+    const prod = await page.$$eval('#proof a', (els) => els.filter((e) => e.href.startsWith('https://www.thesingularitybox.com/projects/')).length);
+    check(`[${vp.name}] 4 product links`, prod === 4, String(prod));
+    check(`[${vp.name}] contact has mailto`, (await page.locator('#contact a[href="mailto:dennys@thesingularitybox.com"]').count()) === 1);
+    const bad = await page.$$eval('a[target="_blank"]', (els) => els.filter((e) => !(e.rel || '').includes('noopener')).length);
+    check(`[${vp.name}] external links have rel noopener`, bad === 0);
     if (vp.name === '390') {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       check(`[${vp.name}] no horizontal overflow`, over <= 0, `${over}px`);
     }
   },
-  // Task 6: about and experience
-  async ({ page, vp }) => {
-    const orgs = await page.$$eval('[data-org]', (els) => els.map((e) => e.getAttribute('data-org')));
-    const want = ['Singularity Box', 'LCube Studios', 'Slingshot', 'Crypto Repair', 'Skytechnosa', 'CNT'];
-    check(`[${vp.name}] experience lists 6 orgs in order`, JSON.stringify(orgs) === JSON.stringify(want), JSON.stringify(orgs));
-    const lcube = (await page.locator('[data-org="LCube Studios"]').textContent().catch(() => '')) ?? '';
-    check(`[${vp.name}] Kaplan appears under LCube`, lcube.includes('Kaplan'));
-    check(`[${vp.name}] 9 skill groups`, (await page.locator('[data-skill-group]').count()) === 9);
-  },
-  // Task 7: products, certifications, education, contact
-  async ({ page, vp }) => {
-    const prod = await page.$$eval('#products a', (els) => els.map((e) => e.href).filter((h) => h.startsWith('https://www.thesingularitybox.com/projects/')));
-    check(`[${vp.name}] 4 product links to thesingularitybox.com/projects/`, prod.length === 4, String(prod.length));
-    check(`[${vp.name}] 7 certifications`, (await page.locator('#certifications li').count()) === 7);
-    const mail = await page.locator('#contact a[href="mailto:dennys@thesingularitybox.com"]').count();
-    check(`[${vp.name}] contact has mailto:dennys@thesingularitybox.com`, mail >= 1);
-    const bad = await page.$$eval('a[target="_blank"]', (els) => els.filter((e) => !(e.rel || '').includes('noopener')).length);
-    check(`[${vp.name}] external links have rel noopener`, bad === 0, `${bad} without`);
-    const edu = (await page.locator('#education').textContent()) ?? '';
-    check(`[${vp.name}] education names the university`, edu.includes('Universidad Politécnica Salesiana'));
-  },
-  // Final review fixes
-  async ({ page, vp }) => {
-    if (vp.name !== '390') return;
-    const pct = await page.$$eval('footer [aria-hidden="true"].tabular-nums', (els) => els.some((e) => e.offsetParent !== null));
-    check(`[${vp.name}] scroll % hidden on phones`, !pct);
-    const email = await page.locator('#contact a[href^="mailto:"]').evaluate((el) => {
-      const fs = parseFloat(getComputedStyle(el).fontSize);
-      return el.getBoundingClientRect().height <= fs * 1.8;
-    });
-    check(`[${vp.name}] email stays on one line`, email);
-    const headerContact = await page.locator('header a[href="#contact"]:visible').count();
-    check(`[${vp.name}] header shows a Contact link on phones`, headerContact >= 1);
-  },
-  // Task 4: page shell
-  async ({ page, vp }) => {
-    const ids = await page.$$eval('[data-section]', (els) => els.map((e) => e.id));
-    const want = ['hero', 'highlights', 'about', 'work', 'products', 'certifications', 'education', 'contact'];
-    check(`[${vp.name}] sections in order`, JSON.stringify(ids) === JSON.stringify(want), JSON.stringify(ids));
-  },
-  async ({ page, vp }) => {
-    if (vp.name !== '1440') return;
-    await page.click('[data-nav="desktop"] a[href="#work"]');
-    await page.waitForTimeout(1000);
-    const [top, header] = await page.evaluate(() => [
-      document.querySelector('#work h2').getBoundingClientRect().top,
-      document.querySelector('header').getBoundingClientRect().height,
-    ]);
-    check(`[${vp.name}] nav click lands below header`, top >= header, `h2 top ${top}, header ${header}`);
-    await page.goto(page.url().split('#')[0], { waitUntil: 'networkidle' });
-    await page.keyboard.press('Tab');
-    const outline = await page.evaluate(() => {
-      const el = document.activeElement;
-      return el && el.tagName === 'A' ? getComputedStyle(el).outlineStyle : 'not-a-link';
-    });
-    check(`[${vp.name}] first Tab focuses a visible link`, outline !== 'none' && outline !== 'not-a-link', outline);
-  },
 ];
 
 /** Checks that need their own browser context. Each gets { browser, base }. */
 const special = [
-  // Task 8: reduced motion shows everything at once
   async ({ browser, base }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto(base, { waitUntil: 'networkidle' });
-    const hidden = await page.$$eval('[data-section]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').map((e) => e.id));
-    check('[reduced] every section visible', hidden.length === 0, hidden.join(','));
+    const dim = await page.$$eval('[data-w], [data-section]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+    check('[reduced] everything visible', dim === 0, `${dim} dimmed`);
     await ctx.close();
   },
 ];

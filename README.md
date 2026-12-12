@@ -1,6 +1,6 @@
 # Dennys Cedeño — Portfolio
 
-Personal portfolio for contract roles (Next.js 14 + Tailwind), in the Singularity Box v5 look: dark ground, cyan neon, the portrait inside the glowing portal frame. Live at https://dennys.thesingularitybox.com (Coolify builds branch `main-v2`).
+Personal portfolio for contract roles (Next.js 14 + Tailwind). Editorial layout (statement hero, story, numbered track record, proof, contact) in the Singularity Box palette: dark ground, cyan accents, scroll-linked word reveals. Earlier framed-portrait version: branch `redesign`. Live at https://dennys.thesingularitybox.com (Coolify builds branch `main-v2`).
 
 ## Run locally
 
