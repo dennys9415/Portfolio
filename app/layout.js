@@ -15,10 +15,24 @@ const display = localFont({
   display: "swap",
 });
 
+const TITLE = "Dennys Cedeño — DevOps · Cloud & Security Engineer";
+const DESCRIPTION =
+  "I build infrastructure nobody breaks into and nothing takes down. DevSecOps on AWS & Azure, AI automation. Available for contract work.";
+
 export const metadata = {
-  title: "Dennys Cedeño — DevOps · Cloud & Security Engineer",
-  description:
-    "Dennys Cedeño, DevOps · Cloud & Security Engineer (DevSecOps). AWS & Azure, AI automation. Available for contract work.",
+  metadataBase: new URL("https://dennys.thesingularitybox.com"),
+  title: TITLE,
+  description: DESCRIPTION,
+  // Link previews (LinkedIn, Slack, X): public/og.png, 1200x630.
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: "Dennys Cedeño",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Dennys Cedeño — I build infrastructure nobody breaks into and nothing takes down." }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }) {
